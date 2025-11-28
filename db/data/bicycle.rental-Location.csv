@@ -1,0 +1,16 @@
+ID,country_code,city,address,lat,long
+a1c9f7c2-3d6e-4f28-9f00-12b7aef78111,US,New York,350 5th Ave,40.748817,-73.985428
+b2e7a6d4-8b34-4c98-8d41-89a41bde9222,US,Los Angeles,742 S Hill St,34.044334,-118.252930
+c3d4e8f6-91b2-41aa-b6c8-44e12bcd0333,GB,London,221B Baker Street,51.523771,-0.158539
+d4f9a2b8-55c4-4e63-b21a-9123cfde1444,DE,Berlin,Pariser Platz 1,52.516275,13.377704
+e5a7b3c9-7a4e-4d62-9dd1-33b21bcf2555,DE,Munich,Marienplatz 8,48.137154,11.576124
+f6c8d4e1-3f7b-4919-9a31-55e0cdee3666,FR,Paris,10 Rue de Rivoli,48.856613,2.352222
+a7b9e0f2-99dd-4fab-86d3-43e10afe4777,ES,Barcelona,Placa de Catalunya,41.385064,2.173404
+b8c1d3e5-5511-4c77-9e32-91de3cff5888,IT,Rome,Piazza Navona,41.899167,12.473056
+c9d6a4b7-772c-49df-bffd-3e112aff6999,NL,Amsterdam,Dam Square,52.373169,4.893009
+d0e5f2c8-11aa-4b9c-9af1-55bcdefa7111,SE,Stockholm,Sergels torg,59.332580,18.064900
+e1f4c3b5-633d-463c-8f10-76cd23dc8222,CH,Zürich,Bahnhofstrasse 1,47.376888,8.541694
+f2a3d9c6-44a7-4cb2-905a-22ef54cd9333,PL,Warsaw,Krakowskie Przedmieście 3,52.242093,21.017532
+a3d5e1f4-8c7a-47e8-bd15-33cd56ef0444,AM,Yerevan,Republic Square,40.177200,44.503490
+b4c6f2a3-55dd-4ce9-9d21-91ef67de1555,RU,Moscow,Red Square,55.753544,37.621202
+c5b7d1e2-3ee0-49e1-8f44-13bc78ef2666,JP,Tokyo,Shibuya Crossing,35.659500,139.700560

@@ -1,0 +1,4 @@
+ID,bicycle_ID,totalPrice,currency_code,status,createdAt,createdBy,modifiedAt,modifiedBy
+59949323-80ad-4094-acb8-e5dd0077f857,d3c9e4a2-aa54-4bc2-8ddc-31ac21cd0333,2.50,USD,active,2025-11-27T20:00:00.000Z,user@example.com,2021-11-27T20:00:00.000Z,user@example.com
+59949331-91bf-4df2-b643-c7081d546b82,d9c5e0a8-ab00-4ef8-ad54-11ef87c09999,5.03,USD,expired,2025-11-25T20:00:00.000Z,user@example.net,2022-11-25T20:00:00.000Z,user@example.net
+b7a3c8e6-ee99-4cf6-8c32-75ef65a07777,b7a3c8e6-ee99-4cf6-8c32-75ef65a07777,30.00,USD,expired,2025-11-24T18:00:00.000Z,user@example.org,2008-11-24T18:00:00.000Z,user@example.org

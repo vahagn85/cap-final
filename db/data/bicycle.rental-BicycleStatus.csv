@@ -1,0 +1,4 @@
+code,name,descr
+A,Available,Bicycle is available
+R,Rented,Bicycle is currently rented
+U,Unavailable,Bicycle not available

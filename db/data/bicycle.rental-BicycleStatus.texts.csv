@@ -1,0 +1,4 @@
+code,locale,name,descr
+A,en,Available,Bicycle is available
+R,en,Rented,Bicycle is rented
+U,en,Unavailable,Bicycle not available

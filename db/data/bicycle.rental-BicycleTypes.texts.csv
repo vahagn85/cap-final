@@ -1,0 +1,9 @@
+code,locale,name,descr
+C,en,City,City bicycle
+R,en,Road,Road bicycle
+E,en,Electric,Electric bicycle
+K,en,Kids,Bicycle for children
+T,en,Touring,Touring bicycle for travel
+CR,en,Cruiser,Cruiser bicycle
+RC,en,Recumbent,Recumbent bicycle
+M,en,Mountain,Mountain bicycle

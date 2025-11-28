@@ -1,0 +1,54 @@
+@baseUrl = http://localhost:4004/odata/v4
+@auth = Basic admin:123
+
+#### Bicycles
+GET  {{baseUrl}}/rental/Bicycles?$expand=location
+Authorization: {{auth}}
+
+# --------------------- Rent Bike -------------------
+#### rentBicycle
+# @name getBikeID
+GET {{baseUrl}}/rental/Bicycles?$filter=status_code eq 'A'
+Authorization: {{auth}}
+
+###
+@bikeID = {{getBikeID.response.body.$.value[0].ID}}
+
+#### Rent Bike
+POST {{baseUrl}}/rental/Bicycles(ID={{bikeID}},IsActiveEntity=true)/rentBicycle
+Authorization: {{auth}}
+Accept-Language: en
+Content-Type: application/json
+
+{
+  "startDate": "2025-12-15T10:00:00Z",
+  "endDate": "2025-12-15T14:00:00Z"
+}
+
+
+#### Bicycles
+GET {{baseUrl}}/rental/Bicycles
+Authorization: {{auth}}
+
+#### Rentals
+GET {{baseUrl}}/rental/Rentals?$expand=items
+Authorization: {{auth}}
+# --------------------- Rent Bike end -------------------
+
+# --------------------- Get Bike weather -------------------
+#### getBicycle
+# @name getBikeID
+GET {{baseUrl}}/rental/Bicycles?$expand=location&$top=1
+Authorization: {{auth}}
+
+###
+@bikeID = {{getBikeID.response.body.$.value[0].ID}}
+
+#### Bike location weather
+POST {{baseUrl}}/rental/Bicycles(ID={{bikeID}},IsActiveEntity=true)/getWeather
+Authorization: {{auth}}
+Accept-Language: en
+Content-Type: application/json
+
+
+# --------------------- Get Bike weather end -------------------

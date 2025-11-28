@@ -1,0 +1,215 @@
+{
+  "_version": "1.76.0",
+  "sap.app": {
+    "id": "vava.bicycle",
+    "type": "application",
+    "i18n": "i18n/i18n.properties",
+    "applicationVersion": {
+      "version": "0.0.1"
+    },
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}",
+    "resources": "resources.json",
+    "sourceTemplate": {
+      "id": "@sap/generator-fiori:lrop",
+      "version": "1.19.5",
+      "toolsId": "75923314-0d89-46af-b6ae-587b3207f3df"
+    },
+    "dataSources": {
+      "mainService": {
+        "uri": "/odata/v4/rental/",
+        "type": "OData",
+        "settings": {
+          "annotations": [],
+          "odataVersion": "4.0"
+        }
+      }
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "icons": {
+      "icon": "",
+      "favIcon": "",
+      "phone": "",
+      "phone@2": "",
+      "tablet": "",
+      "tablet@2": ""
+    },
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+  "sap.ui5": {
+    "flexEnabled": true,
+    "dependencies": {
+      "minUI5Version": "1.142.1",
+      "libs": {
+        "sap.m": {},
+        "sap.ui.core": {},
+        "sap.fe.templates": {}
+      }
+    },
+    "contentDensities": {
+      "compact": true,
+      "cozy": true
+    },
+    "models": {
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": {
+          "bundleName": "vava.bicycle.i18n.i18n"
+        }
+      },
+      "": {
+        "dataSource": "mainService",
+        "preload": true,
+        "settings": {
+          "operationMode": "Server",
+          "autoExpandSelect": true,
+          "earlyRequests": true
+        }
+      },
+      "@i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "uri": "i18n/i18n.properties"
+      }
+    },
+    "resources": {
+      "css": []
+    },
+    "routing": {
+      "config": {},
+      "routes": [
+        {
+          "pattern": ":?query:",
+          "name": "BicyclesList",
+          "target": "BicyclesList"
+        },
+        {
+          "pattern": "Bicycles({key}):?query:",
+          "name": "BicyclesObjectPage",
+          "target": "BicyclesObjectPage"
+        }
+      ],
+      "targets": {
+        "BicyclesList": {
+          "type": "Component",
+          "id": "BicyclesList",
+          "name": "sap.fe.templates.ListReport",
+          "options": {
+            "settings": {
+              "contextPath": "/Bicycles",
+              "variantManagement": "Page",
+              "navigation": {
+                "Bicycles": {
+                  "detail": {
+                    "route": "BicyclesObjectPage"
+                  }
+                }
+              },
+              "controlConfiguration": {
+                "@com.sap.vocabularies.UI.v1.LineItem": {
+                  "tableSettings": {
+                    "type": "ResponsiveTable"
+                  },
+                  "columns": {
+                    "DataField::type": {
+                      "widthIncludingColumnHeader": true
+                    },
+                    "DataField::brand::name": {
+                      "width": "120px"
+                    },
+                    "DataField::model::name": {
+                      "width": "120px"
+                    },
+                    "DataField::type::name": {
+                      "width": "110px"
+                    },
+                    "DataField::status::name": {
+                      "width": "110px"
+                    }
+                  }
+                },
+                "/Rentals/@com.sap.vocabularies.UI.v1.LineItem#tableView": {
+                  "tableSettings": {
+                    "enableMassEdit": false
+                  },
+                  "columns": {
+                    "DataField::bicycle::brand::name": {
+                      "width": "100px"
+                    },
+                    "DataField::bicycle::model::name": {
+                      "width": "100px"
+                    },
+                    "DataField::bicycle::type::name": {
+                      "width": "100px"
+                    },
+                    "DataField::status": {
+                      "width": "100px"
+                    },
+                    "DataField::createdAt": {
+                      "width": "200px"
+                    },
+                    "DataField::items::startDate": {
+                      "width": "200px"
+                    },
+                    "DataField::items::endDate": {
+                      "width": "200px"
+                    }
+                  }
+                }
+              },
+              "views": {
+                "paths": [
+                  {
+                    "key": "tableView",
+                    "annotationPath": "com.sap.vocabularies.UI.v1.SelectionPresentationVariant#tableView"
+                  },
+                  {
+                    "key": "tableView1",
+                    "annotationPath": "com.sap.vocabularies.UI.v1.SelectionPresentationVariant#tableView",
+                    "entitySet": "Rentals"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "BicyclesObjectPage": {
+          "type": "Component",
+          "id": "BicyclesObjectPage",
+          "name": "sap.fe.templates.ObjectPage",
+          "options": {
+            "settings": {
+              "editableHeaderContent": false,
+              "contextPath": "/Bicycles",
+              "content": {
+                "header": {
+                  "actions": {
+                    "DataFieldForAction::RentalService.rentBicycle": {
+                      "afterExecution": {
+                        "navigateToInstance": true
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "extends": {
+      "extensions": {
+        "sap.ui.controllerExtensions": {}
+      }
+    }
+  },
+  "sap.fiori": {
+    "registrationIds": [],
+    "archeType": "transactional"
+  }
+}

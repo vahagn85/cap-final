@@ -1,0 +1,61 @@
+{
+  "name": "bicycle-rental",
+  "version": "1.0.0",
+  "description": "A simple CAP project.",
+  "dependencies": {
+    "@sap/cds": "^9",
+    "express": "^4",
+    "@sap/xssec": "^4"
+  },
+  "devDependencies": {
+    "@cap-js/sqlite": "^2",
+    "cds-plugin-ui5": "^0.13.0"
+  },
+  "scripts": {
+    "start": "cds-serve",
+    "watch-bicycle": "cds watch --open vava.bicycle/index.html?sap-ui-xx-viewCache=false --livereload false",
+    "watch-customers": "cds watch --open br.customers/index.html?sap-ui-xx-viewCache=false --livereload false"
+  },
+  "private": true,
+  "workspaces": [
+    "app/*"
+  ],
+  "sapux": [
+    "app/bicycle",
+    "app/customers"
+  ],
+  "cds": {
+    "requires": {
+      "auth": {
+        "kind": "mocked",
+        "users": {
+          "admin": {
+            "password": "123",
+            "roles": [
+              "admin",
+              "manager",
+              "user",
+              "authenticated-user"
+            ]
+          },
+          "manager": {
+            "password": "123",
+            "roles": [
+              "manager",
+              "user",
+              "authenticated-user"
+            ]
+          },
+          "customer": {
+            "password": "123",
+            "roles": [
+              "user",
+              "authenticated-user"
+            ]
+          },
+          "*": false
+        }
+      }
+    }
+  }
+}
