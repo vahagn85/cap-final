@@ -33,24 +33,15 @@ const convertWeatherCode =(code)=>{
 }
 
 const getWeatherFromApi = async (lat, long) => {
-  return  {
-time: "2025-11-26T15:15",
-interval: 900,
-temperature: -1.9,
-cloud: 50,
-windSpeed: 35.8,
-condition: 2
-}
     const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${long}&current=temperature_2m,cloud_cover,wind_speed_10m,weather_code`;
 
     const res = await fetch(url);
  
     if (!res.ok) {
-      // throw new Error('Weather API failed');
+      throw new Error('Weather API failed');
     }
 
     const result = await res.json();
-      //  console.log('111',result)
     const current = result.current;
     
     return {

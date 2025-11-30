@@ -7,25 +7,25 @@ using {
     sap.common.CodeList,
     managed
 } from '@sap/cds/common';
-using { WeatherInfo } from './types/weather';
+using {WeatherInfo} from './types/weather';
 
 
 entity Bicycles : cuid {
-            brand        : Association to Brand;
-            model        : Association to Model;
-            type         : Association to BicycleTypes;
+            brand        : Association to Brand        @mandatory;
+            model        : Association to Model        @mandatory;
+            type         : Association to BicycleTypes @mandatory;
             imgUrl       : String;
             color        : String;
             frameSize    : Integer;
             wheelSize    : UInt8;
             description  : String;
             status       : Association to BicycleStatus;
-            location     : Association to Location;
-            priceHourly  : Decimal(10, 3);
+            location     : Association to Location     @mandatory;
+            priceHourly  : Decimal(10, 3)              @mandatory;
     virtual priceDaily   : Decimal(10, 3);
     virtual criticalCode : UInt8;
     virtual weather      : WeatherInfo;
-            currency     : Currency;
+            currency     : Currency                    @mandatory;
 }
 
 entity Brand {
@@ -88,7 +88,7 @@ entity Rentals : cuid, managed {
 entity RentalItems {
     key parent    : Association to Rentals;
     key pos       : Integer;
-        startDate : DateTime;
-        endDate   : DateTime;
-        price     : Decimal(10, 3);
+        startDate : DateTime       @mandatory;
+        endDate   : DateTime       @mandatory;
+        price     : Decimal(10, 3) @mandatory;
 }

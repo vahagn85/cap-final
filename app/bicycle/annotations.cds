@@ -12,22 +12,29 @@ annotate service.Bicycles with @(
                 Label : '{i18n>Photo}',
                 Value : imgUrl,
             },
+
             {
                 $Type : 'UI.DataField',
-                Value : brand.name,
+                Value : brand_ID,
             },
             {
                 $Type : 'UI.DataField',
-                Value : model.name,
+                Value : model_ID,
+                Label : 'Model',
             },
             {
                 $Type : 'UI.DataField',
-                Value : type.name,
+                Value : type_code,
+                Label : '{i18n>Type}',
             },
             {
                 $Type : 'UI.DataField',
                 Value : priceHourly,
                 Label : '{i18n>PriceHourly}',
+            },
+            {
+                $Type : 'UI.DataField',
+                Value : currency_code,
             },
         ],
     },
@@ -86,6 +93,10 @@ annotate service.Bicycles with @(
             $Type : 'UI.DataField',
             Value : priceDaily,
             Label : '{i18n>PriceDaily10}',
+        },
+        {
+            $Type : 'UI.DataField',
+            Value : currency_code,
         },
         {
             $Type : 'UI.DataField',
@@ -229,17 +240,8 @@ annotate service.Bicycles with @(
         Data : [
             {
                 $Type : 'UI.DataField',
-                Value : location.country_code,
-            },
-            {
-                $Type : 'UI.DataField',
-                Value : location.city,
-                Label : '{i18n>City}',
-            },
-            {
-                $Type : 'UI.DataField',
-                Value : location.address,
-                Label : '{i18n>Address}',
+                Value : location_ID,
+                Label : '{i18n>Location}',
             },
             {
                 $Type : 'UI.DataField',
@@ -289,25 +291,25 @@ annotate service.Bicycles with @(
         Value : status_code,
         Title : 'status_code',
     },
+    UI.ConnectedFields #connected1 : {
+        $Type : 'UI.ConnectedFieldsType',
+        Template : '{brand_ID}-{model_ID}',
+        Data : {
+            $Type : 'Core.Dictionary',
+            brand_ID : {
+                $Type : 'UI.DataField',
+                Value : brand_ID,
+            },
+            model_ID : {
+                $Type : 'UI.DataField',
+                Value : model_ID,
+            },
+        },
+    },
 );
 
 
-annotate service.Bicycles with {
-    type @(
-        Common.ValueList : {
-            $Type : 'Common.ValueListType',
-            CollectionPath : 'BicycleTypes',
-            Parameters : [
-                {
-                    $Type : 'Common.ValueListParameterInOut',
-                    LocalDataProperty : type_ID,
-                    ValueListProperty : 'ID',
-                },
-            ],
-            Label : 'Type',
-        },
-        Common.ValueListWithFixedValues : true,
-        )};
+
 
 annotate service.BicycleTypes with {
     text @Common.Text : text
@@ -322,6 +324,9 @@ annotate service.BicycleTypes with {
 annotate service.Bicycles with {
     brand @(
         Common.Label : '{i18n>Brand}',
+        Common.Text : brand.name,
+        Common.Text.@UI.TextArrangement : #TextOnly,
+        Common.FieldControl : #Mandatory,
         )
 };
 
@@ -497,54 +502,15 @@ annotate service.Rentals with @(
 annotate service.Bicycles with {
     priceDaily @(
         Common.FieldControl : #ReadOnly,
-        Measures.Unit : currency.symbol,
-    )
+        )
 };
 
-// annotate service.Bicycles with @(
-//     UI : { 
-//       CreateHidden : true 
-//     },
-//     UI.DeleteHidden : true,
-// ) 
-
-// annotate service.Bicycles with @(
-//     UI.CreateHidden : hideActions,
-//     UI.DeleteHidden : hideActions,
-// );
-// annotate service.Bicycles with @(
-//     UI.CreateHidden: { $edmJson: { $Path: '/service.EntityContainer/FeatureControl/operationHidden' } }, 
-//     UI.UpdateHidden: { $edmJson: { $Path: '/service.EntityContainer/FeatureControl/operationHidden' } },
-//     UI.DeleteHidden: { $edmJson: { $Path: '/service.EntityContainer/FeatureControl/operationHidden' } }
-// );
-// annotate service.Bicycles with @(
-//     // Correct way to refer to a singleton property for UI control in Fiori CAP/CDS
-//     UI.CreateHidden : { $Path: 'FeatureControl/operationHidden' }, 
-//     UI.UpdateHidden : { $Path: 'FeatureControl/operationHidden' },
-//     UI.DeleteHidden : { $Path: 'FeatureControl/operationHidden' }
-// );
-
-// annotate service.Bicycles with @(
-//     UI.CreateHidden : { $edmJson: {$Not: { $Path: '/Configuration/isAdmin'} } },
-//     UI.UpdateHidden : { $edmJson: {$Not: { $Path: '/Configuration/isAdmin'} } },
-//     UI.DeleteHidden : { $edmJson: {$Not: { $Path: '/Configuration/isAdmin'} } },
-// );
 annotate service.Bicycles with @(
     UI.CreateHidden : { $edmJson: { $Path: '/Configuration/isAdmin'}  },
     UI.UpdateHidden : { $edmJson:  { $Path: '/Configuration/isAdmin'}  },
-    UI.DeleteHidden : { $edmJson: { $Path: '/Configuration/isAdmin'}  },
-    //  Common.SideEffects: {
-    //     // SourceProperties needs to be an array of strings in this structure
-    //     SourceProperties: [ 'getWeather' ], 
-        
-    //     // TargetProperties needs to be an array of strings
-    //     TargetProperties: [ 
-    //         'temperature', // Use the exact field names from db/schema.cds
-    //         'windSpeed',
-    //         'condition'
-    //     ]
-    // }
+    UI.DeleteHidden : { $edmJson: { $Path: '/Configuration/isAdmin'}  }
 );
+
 annotate service.Bicycles : weather.temperature with @Measures.Unit : '°C';
 
 annotate service.Bicycles : weather.cloud with @Measures.Unit : '%';
@@ -561,12 +527,6 @@ annotate service.Countries with @(
         fn : name,
     }
 );
-annotate service.Bicycles with {
-    location @(
-        Common.Text : location.fullAddress,
-        Common.Text.@UI.TextArrangement : #TextOnly,
-    )
-};
 
 annotate service.Countries with {
     code @(
@@ -584,26 +544,79 @@ annotate service.Countries with {
         Common.ValueListWithFixedValues : true,
 )};
 
-annotate service.Location with {
-    country @Common.Text : country.name
-};
-
 annotate service.Bicycles with {
     color @Common.FieldControl : #Optional
-};
-
-annotate service.Bicycles with {
-    currency @(
-        Common.Text : currency.code,
-        Common.Text.@UI.TextArrangement : #TextSeparate,
-    )
-};
-
-annotate service.Bicycles with {
-    priceHourly @Measures.ISOCurrency : currency.symbol
 };
 
 annotate service.Rentals with {
     totalPrice @Measures.ISOCurrency : currency.symbol
 };
 
+annotate service.Bicycles with {
+    description @UI.MultiLineText : true
+};
+
+annotate service.Bicycles with {
+    model @(
+        Common.Text : model.name,
+        Common.Text.@UI.TextArrangement : #TextOnly,
+    )
+};
+
+annotate service.Bicycles with {
+    type @(
+        Common.Text : type.name,
+        Common.Text.@UI.TextArrangement : #TextOnly,
+        )
+};
+
+annotate service.Bicycles with {
+    location @(
+        Common.Label : 'Location',
+        Common.ValueList : {
+            $Type : 'Common.ValueListType',
+            CollectionPath : 'Location',
+            Parameters : [
+                {
+                    $Type : 'Common.ValueListParameterInOut',
+                    LocalDataProperty : location_ID,
+                    ValueListProperty : 'ID',
+                },
+                {
+                    $Type : 'Common.ValueListParameterDisplayOnly',
+                    ValueListProperty : 'city',
+                },
+                {
+                    $Type : 'Common.ValueListParameterDisplayOnly',
+                    ValueListProperty : 'country_code',
+                },
+                {
+                    $Type : 'Common.ValueListParameterDisplayOnly',
+                    ValueListProperty : 'address',
+                },
+            ]
+        },
+        Common.ValueListWithFixedValues : true,
+        Common.Text : location.fullAddress,
+        Common.Text.@UI.TextArrangement : #TextOnly,
+    )
+};
+
+annotate service.Location with {
+    ID @(
+        Common.Text : country_code,
+        Common.Text.@UI.TextArrangement : #TextOnly,
+    )
+};
+annotate service.Location with {
+    long @Common.FieldControl : #ReadOnly
+};
+
+annotate service.Location with {
+    lat @Common.FieldControl : #ReadOnly
+};
+
+annotate service.Location with {
+    country @(
+        Common.ValueListWithFixedValues : true,
+)};

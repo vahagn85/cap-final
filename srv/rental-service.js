@@ -83,7 +83,6 @@ class RentalService extends cds.ApplicationService {
         
         LOG("Running rental cleanup...");
         const now = new Date().toISOString();
-        return
         
         const expiredItems = await SELECT
           .from(RentalItems)
@@ -134,14 +133,14 @@ class RentalService extends cds.ApplicationService {
           req.error(`Bike already rented or unavailable`);
         }
 
-        const { diffHours, fullDays, remainingHours, price } = calculatePrice(start, end, bike.priceHourly);
+        const { price } = calculatePrice(start, end, bike.priceHourly);
 
         const rentalID = cds.utils.uuid();
         await INSERT.into(Rentals).entries({
           ID: rentalID,
           bicycle_ID: ID,
           totalPrice: price,
-          currency: bike.currency,
+          currency_code: bike.currency_code,
         });
 
         await INSERT.into(RentalItems).entries({
@@ -154,18 +153,7 @@ class RentalService extends cds.ApplicationService {
 
         await UPDATE(Bicycles).set({ status_code: "R" }).where({ ID: ID });
 
-        LOG('Rented Bike ID:', ID, req.data,diffHours,price,bike);
-
-        return {
-            bikeID: ID,
-            fullDays,
-            remainingHours,
-            totalHours: diffHours,
-            price,
-            startDate,
-            endDate
-          };
-
+        req.info('Bike successfully rented')
     }
 
 }

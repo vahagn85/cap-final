@@ -2,8 +2,46 @@
 @auth = Basic admin:123
 
 #### Bicycles
-GET  {{baseUrl}}/rental/Bicycles?$expand=location
+GET  {{baseUrl}}/rental/Bicycles?$expand=location&$orderby=status_code asc
 Authorization: {{auth}}
+
+# --------------------- Create Bike -------------------
+#### Brand
+# @name getBrandID
+GET {{baseUrl}}/rental/Brand?$top=1&$expand=models
+Authorization: {{auth}}
+
+###
+@brandID = {{getBrandID.response.body.$.value[0].ID}}
+@modelID = {{getBrandID.response.body.$.value[0].models[0].ID}}
+
+#### Location
+# @name getLocationID
+GET {{baseUrl}}/rental/Location?$filter=country_code eq 'AM'
+Authorization: {{auth}}
+
+###
+@locationID = {{getLocationID.response.body.$.value[0].ID}}
+
+#### Create Bike
+POST {{baseUrl}}/rental/Bicycles
+Authorization: {{auth}}
+Accept-Language: en
+Content-Type: application/json
+
+{
+  "brand_ID": "{{brandID}}",
+  "model_ID": "{{modelID}}",
+  "color": "Black",
+  "frameSize": 10,
+  "wheelSize": 20,
+  "description": "description",
+  "location_ID": "{{locationID}}",
+  "priceHourly": 1.100,
+  "currency_code": "USD"
+}
+
+# --------------------- Create Bike end -------------------
 
 # --------------------- Rent Bike -------------------
 #### rentBicycle
@@ -35,20 +73,20 @@ GET {{baseUrl}}/rental/Rentals?$expand=items
 Authorization: {{auth}}
 # --------------------- Rent Bike end -------------------
 
-# --------------------- Get Bike weather -------------------
-#### getBicycle
-# @name getBikeID
-GET {{baseUrl}}/rental/Bicycles?$expand=location&$top=1
+#### locations
+GET  {{baseUrl}}/rental/Location?$count=true&$expand=bicycles($select=ID)
 Authorization: {{auth}}
 
-###
-@bikeID = {{getBikeID.response.body.$.value[0].ID}}
-
-#### Bike location weather
-POST {{baseUrl}}/rental/Bicycles(ID={{bikeID}},IsActiveEntity=true)/getWeather
+#### Create location
+POST {{baseUrl}}/rental/Location
 Authorization: {{auth}}
 Accept-Language: en
 Content-Type: application/json
 
-
-# --------------------- Get Bike weather end -------------------
+{
+  "country_code":"AM",
+  "city":"Van",
+  "address":"Van address",
+  "lat": 40.748817,
+  "long":40.748817
+}

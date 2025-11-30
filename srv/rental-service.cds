@@ -1,12 +1,5 @@
 using {bicycle.rental as db} from '../db/schema';
 
-//    grant: [
-//                 'READ',
-//                 'WRITE',
-//                 'CREATE',
-//                 'UPDATE',
-//                 'DELETE',
-//             ],
 service RentalService @(requires: 'authenticated-user') {
             @odata.draft.enabled
             @(restrict: [
@@ -20,29 +13,33 @@ service RentalService @(requires: 'authenticated-user') {
         }
     ])
 
-    entity Bicycles     as projection on db.Bicycles
+    entity Bicycles      as projection on db.Bicycles
         actions {
             @(restrict: [{
                 grant: ['EXECUTE'],
-                to   : ['admin','user']
-            }
-        ])
-            action rentBicycle(startDate: DateTime, endDate: DateTime) returns {
-                bikeID         : UUID;
-                fullDays       : Integer;
-                remaininghours : Integer;
-                totalHours     : Integer;
-                price          : Decimal(10, 2);
-                startDate      : DateTime;
-                endDate        : DateTime
-            };
+                to   : [
+                    'admin',
+                    'user'
+                ]
+            }])
+            @(cds.allow: 'WRITE')
+            action rentBicycle( @title: 'Start Date' startDate: DateTime, @title: 'End Date' endDate: DateTime);
         };
 
-    entity BicycleTypes as projection on db.BicycleTypes;
-    entity Brand        as projection on db.Brand;
-    entity Model        as projection on db.Model;
+    @(restrict: [
+        {to: 'admin'},
+        {
+            grant: ['READ'],
+            to   : 'user'
+        }
+    ])
+    entity BicycleTypes  as projection on db.BicycleTypes;
 
-    entity Location     as
+    entity Brand         as projection on db.Brand;
+    entity Model         as projection on db.Model;
+    entity BicycleStatus as projection on db.BicycleStatus;
+
+    entity Location      as
         projection on db.Location {
             *,
             (
@@ -51,7 +48,7 @@ service RentalService @(requires: 'authenticated-user') {
         };
 
     @requires: 'admin'
-    entity Rentals      as projection on db.Rentals;
+    entity Rentals       as projection on db.Rentals;
 
     @odata.singleton  @cds.persistence.skip
     entity Configuration {
